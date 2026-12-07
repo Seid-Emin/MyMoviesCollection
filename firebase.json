@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "mymoviescollection-55974",
     "public": "build",
     "ignore": [
       "firebase.json",

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.2
+
+- Fixed the GitHub deploy: it now signs in with a Firebase service account instead of the expired token.
+- Deploys can also be started by hand from the GitHub Actions tab.
+- Rewrote the README for the current app.
+- Added deploy.md with what you need to deploy and how it was deployed before.
+- Added .env.example with the required environment variables.
+- Stopped tracking personal IDE settings and the local Firebase deploy cache.
+
 ## 0.1.1
 
 - Moved the project from Create React App to Vite.

@@ -1,102 +1,87 @@
-Check out the Final Product @ https://mymoviescollection-55974.web.app
+# My Movies Collection
 
-Original site for Movie and TV series fans.
+Browse movies and TV series and keep your own collection of what you're watching, have finished and plan to watch.
 
-Using the The Movie Database (TMDb) API - is a community built movie and TV database dating back to 2008.
+**Live:** https://mymoviescollection-55974.web.app
 
-User login managed through firebase.
-User collection / data storing to firestore.
+Movie and TV data comes from [The Movie Database (TMDB)](https://www.themoviedb.org/), a community-built movie and TV
+database. Accounts use Firebase Authentication, and each user's collection is stored in Cloud Firestore.
 
+## Features
 
-  THE TECH BEHIND :
+- Browse movies and TV series by category: Newest, Now Playing / Airing Today, Popular, Top Rated, Upcoming / On The Air.
+- Search across movies and TV series.
+- Details for each title: rating, genres, overview, trailers and similar titles.
+- Sign up, sign in, and password reset by email.
+- Signed-in users can add titles to their collection, set a watch status (watching, completed, on hold, dropped, plan to
+  watch), rate them, and filter the collection by status and type.
+- Grid and list views for the collection.
 
-    React.js
-    React / Redux ( state management)
-    CSS
-    TransitionGroup / CSSTransition
-    Reack Paginage
-    React Slick
-    materialize-css
+### Who can do what
 
+1. Everyone can browse every page and search.
+2. Signed-out users see an empty collection.
+3. Only signed-in users can add, update and remove titles in their collection, set the status and rate them.
+4. Every user has their own collection.
 
-	Functional specification
+## Tech stack
 
-      1. Every user can navigate to any page.
-        Walkthrough different movie and tv types.
-      
-      2. Collections to a not logged in user will be empty.
+- [React 19](https://react.dev/) with [Vite](https://vite.dev/)
+- [Redux](https://redux.js.org/) with redux-thunk for state, [React Router 7](https://reactrouter.com/) for routing
+- [Firebase](https://firebase.google.com/): Authentication, Cloud Firestore and Hosting
+  (via react-redux-firebase and redux-firestore)
+- [Materialize CSS](https://materializecss.github.io/materialize/) (from a CDN) and plain CSS
+- react-transition-group for the modal and side menu animations, react-paginate for paging
 
-      3. Only logged in user can add, update and remove items ( movie or tv) from his/her collection.
-      4. Only logged in user will have access to classify media by type and rate it.
-      5. Only logged in user will see any preview for a media already in collection, on top searched modia
+## Getting started
 
-Every user hava e unique collection made by him / herself. 
+Requires **Node.js 26** or newer.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+```bash
+npm ci
+cp .env.example .env   # then fill in the values
+npm run dev            # http://localhost:3000
+```
 
-## Available Scripts
+`.env` needs your TMDB API key and the Firebase web app config. See `.env.example` for the full list.
+Only variables starting with `REACT_APP_` (or `VITE_`) are included in the app, so other values in `.env` are never
+bundled.
 
-In the project directory, you can run:
+## Scripts
 
-### `npm start`
+| Command           | What it does                                                    |
+|-------------------|-----------------------------------------------------------------|
+| `npm run dev`     | Start the dev server with hot reload (`npm start` does the same) |
+| `npm run build`   | Production build into `build/`                                  |
+| `npm run preview` | Serve the production build locally                              |
+| `npm run deploy`  | Build and deploy to Firebase Hosting (see [deploy.md](deploy.md)) |
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Project structure
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+```
+index.html              App entry HTML (Vite)
+vite.config.js          Vite config: env prefix, build output folder
+src/
+  main.jsx              Store, Firebase and React setup
+  App.jsx               Layout and router
+  components/
+    auth/               Sign in, sign up, password reset, validation and error messages
+    layouts/            Navbar, categories, cards, collections, content routes
+    UI/                 Modal, carousel, inputs, selects, spinner, search
+    helpers/            Router helper, URL helper, filters
+  store/                Redux actions and reducers
+  configs/              Firebase, TMDB and fetch setup
+```
 
-### `npm test`
+## Deployment
 
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The site is hosted on Firebase Hosting. Every push to `master` builds and deploys it with GitHub Actions.
+See [deploy.md](deploy.md) for what you need and how to deploy manually.
 
-### `npm run build`
+## Changelog
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
+See [CHANGELOG.md](CHANGELOG.md).
 
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
-
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `npm run build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+This product uses the TMDB API but is not endorsed or certified by TMDB.
