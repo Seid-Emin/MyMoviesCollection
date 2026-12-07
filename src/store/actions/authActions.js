@@ -1,4 +1,5 @@
 import * as actionTypes from './actionTypes';
+import { logAuthError } from '../../components/auth/authErrors';
 
 export const signIn = ({ email, password }) => {
     return (dispatch, getState, { getFirebase }) => {
@@ -12,13 +13,13 @@ export const signIn = ({ email, password }) => {
             password,
         )
             .then((response) => {
-                console.log({ response });
                 localStorage.setItem('userId', response.user.uid);
                 dispatch({
                     type: actionTypes.LOGIN_SUCCESS,
                 });
             })
             .catch((error) => {
+                logAuthError(error);
                 dispatch({
                     type: actionTypes.LOGIN_FAIL,
                     error,
@@ -34,11 +35,15 @@ export const signOut = () => {
     return (dispatch, getState, { getFirebase }) => {
         const firebase = getFirebase();
 
-        firebase.auth().signOut()
+        // Return the promise so callers can wait until Firebase has cleared the session
+        return firebase.auth().signOut()
             .then(() => {
                 dispatch({
                     type: actionTypes.LOGOUT_SUCCESS,
                 });
+            })
+            .catch((error) => {
+                logAuthError(error);
             });
     };
 };
@@ -58,15 +63,14 @@ export const signUp = ({ email, password, firstName, lastName }) => {
         )
             .then((response) => {
                 localStorage.setItem('userId', response.user.uid);
-                firestore.collection('users').doc(response.user.uid).set({
+                // Return the write so a failure reaches the catch below
+                return firestore.collection('users').doc(response.user.uid).set({
                     firstName,
                     lastName,
                     email,
                     initials: firstName[0] + lastName[0],
                     createdAt: Date.now(),
                 });
-                console.log(firestore);
-
             })
             .then(() => {
                 dispatch({
@@ -74,11 +78,19 @@ export const signUp = ({ email, password, firstName, lastName }) => {
                 });
             })
             .catch((error) => {
+                logAuthError(error);
                 dispatch({
                     type: actionTypes.REGISTER_FAIL,
                     error,
                 });
             });
+    };
+};
+
+// Sends Firebase's password reset email. Returns the promise so the form can show the result.
+export const sendPasswordReset = (email) => {
+    return (dispatch, getState, { getFirebase }) => {
+        return getFirebase().auth().sendPasswordResetEmail(email);
     };
 };
 

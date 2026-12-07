@@ -1,7 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { connect } from 'react-redux';
-import { withRouter } from "react-router";
+import { withRouter } from '../../helpers/withRouter';
 
 import './Search.css';
 

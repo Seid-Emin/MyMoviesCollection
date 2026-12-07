@@ -1,7 +1,7 @@
-import React, { Component } from 'react';
-import { Switch, Route } from 'react-router-dom';
+import React, { Component, createRef } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
+import { withRouter } from '../../helpers/withRouter';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 
 import './Content.css';
@@ -18,22 +18,25 @@ import Modal from '../../UI/Modal/Modal';
 import SignIn from '../../auth/SignIn';
 import SignUp from '../../auth/SingUp';
 import Collections from '../../layouts/Collections/Collections';
+import { pagePath } from '../../helpers/paths';
 
 
 class Content extends Component {
-    componentDidMount() {
+    modalRef = createRef();
 
+    componentDidMount() {
         const {
             search: { mediaType, filterType, currentPage },
             preloadSelected,
-            preloadFilteredMedia,
             getCollectionFromFirestore,
             fetchMultiSearch,
             fetchFilteredMedia,
+            setSearchText,
             history,
             currentlyViewing,
+            location,
         } = this.props;
-        let pathName = history.location.pathname;
+        let pathName = location.pathname;
 
         // if url with opened sideMenu is entered - remove it
         if (pathName.includes('/sideMenu=1')) {
@@ -48,7 +51,6 @@ class Content extends Component {
 
         let pathMediaType = null;
         let pathPageNum = null;
-        let pageNum = null;
         // Check initial URL. If inluced id, load that media
         if (pathName.includes('/id=')) {
             // let path = pathName.replace('/id=', '');
@@ -72,49 +74,59 @@ class Content extends Component {
 
             let initialMediaPath = `/${pathMediaType}/${pathID}`;
             preloadSelected(initialMediaPath);
-        } else if (pathName.includes('/page=') && !pathName.includes('/id=')) {
-
-            // Get the page number, MediaType and FilterType needed for initial fetch
-            pageNum = pathName.slice(pathName.lastIndexOf('/'), pathName.length);
-            let path = pathName.replace(pageNum, '');// remove pageNum from path
-
-            let pathFilterType = path.slice(path.lastIndexOf('/'), path.length).replace('/', '');
-            let pathMediaType = path.replace(`/${pathFilterType}`, '').replace('/', '');
-
-
-            let selected = pageNum.replace('/page=', '') - 1; // Get correct numbering for state
-            pageNum = pageNum.replace('/', '');
-            preloadFilteredMedia(pathMediaType, pathFilterType, pageNum, selected, path);
-
+        } else if (/^\/(movie|tv)\/[a-z_]+\/(page=)?\d+\/?$/.test(pathName)) {
+            // List page, e.g. /movie/now_playing/page=2 (older links may omit "page=")
+            const [, pathMediaType, pathFilterType, pageSegment] = pathName.split('/');
+            const page = Number(pageSegment.replace('page=', '')) || 1;
+            if (!pageSegment.startsWith('page=')) {
+                history.replace(pagePath(pathMediaType, pathFilterType, page));
+            }
+            fetchFilteredMedia(pathMediaType, pathFilterType, page, page - 1);
+            currentlyViewing();
         } else if (pathName.includes('/search')) {
             let query = pathName.replace('/search=', '');
+            try {
+                query = decodeURIComponent(query);
+            } catch {
+                // keep the raw query if it is not valid URI encoding
+            }
+            setSearchText(query);
             fetchMultiSearch(query);
-
         } else if (pathName.includes('/collections') || pathName.includes('/Collections')) {
             history.push('/collections/all_media');
-        } else {
-            history.push(`/${mediaType}/${filterType}/${currentPage}`);
+        } else if (pathName.includes('/singin') || pathName.includes('/signup')) {
+            // console.log('Sign in or Sign up');
+            // history.push(pathName);
+        } else if (pathName === '/') {
+            history.push(pagePath(mediaType, filterType, currentPage));
             fetchFilteredMedia(mediaType, filterType);
-
-        }
-
-        if (!pathName.includes('/collections')) {
             currentlyViewing();
+        } else if (!pathName.includes('/collections')) {
+            currentlyViewing();
+        } else {
+            history.push(pagePath(mediaType, filterType, currentPage));
+            fetchFilteredMedia(mediaType, filterType);
         }
     }
 
     handleHideModal = () => {
-        const { search: { mediaType, filterType, currentPage, searchText }, hideModal, status } = this.props;
+        const {
+            search: { mediaType, filterType, currentPage, searchText },
+            hideModal,
+            history,
+            status,
+            location,
+        } = this.props;
 
         // route to last path according to state
-        const pathName = this.props.history.location.pathname;
+        const pathName = location.pathname;
 
         if (pathName.includes('/collections')) {
-            this.props.history.push(`/collections/${status}`);
+            history.push(`/collections/${status}`);
         } else if (searchText) {
-            this.props.history.push(`/search=${searchText}`);
+            history.push(`/search=${searchText}`);
         } else {
-            this.props.history.push(`/${mediaType}/${filterType}/${currentPage}`);
+            history.push(pagePath(mediaType, filterType, currentPage));
         }
 
         hideModal();
@@ -122,16 +134,18 @@ class Content extends Component {
 
     render() {
         const { showInfo, loadingSearch, location } = this.props;
+
         const modal = showInfo ?
             <CSSTransition
                 in={showInfo}
                 appear={showInfo}
                 key="modal"
                 timeout={300}
+                nodeRef={this.modalRef}
                 classNames="modalAnimate"
                 mountOnEnter
                 unmountOnExit>
-                <Modal handler={this.handleHideModal} showInfo={showInfo}/>
+                <Modal nodeRef={this.modalRef} handler={this.handleHideModal} showInfo={showInfo}/>
             </CSSTransition>
             : null;
 
@@ -139,20 +153,23 @@ class Content extends Component {
             <main className="content-grid layout">
                 {showInfo ? <Backdrop handler={this.handleHideModal} showInfo={showInfo}/> : null}
                 <Categories/>
-                <Switch location={location}>
-                    <Route path="/signin" component={SignIn}/>
-                    <Route path="/signup" component={SignUp}/>
-                    {loadingSearch ? <Spinner/> :
-                        <>
-                            <Route path="/:mediaType/:filterType/page=:number"
-                                   component={() => <Cards backdropHandler={this.handleHideModal}/>}/>
-                            <Route path="/search=:query"
-                                   component={() => <Cards backdropHandler={this.handleHideModal}/>}/>
-                            <Route path="/collections/:status"
-                                   component={() => <Collections backdropHandler={this.handleHideModal}/>}/>
-                        </>
-                    }
-                </Switch>
+                <div className="content-wrapper">
+                    {loadingSearch ? <Spinner/> : null}
+                    <Routes location={location}>
+                        {/* "/" redirects in componentDidMount */}
+                        <Route path="/" element={null}/>
+                        <Route path="/signin" element={<SignIn/>}/>
+                        <Route path="/signup" element={<SignUp/>}/>
+                        {/* /:mediaType/:filterType/page=:number[/id=...|/sideMenu=1] */}
+                        <Route path="/:mediaType/:filterType/:page/*"
+                               element={<Cards backdropHandler={this.handleHideModal}/>}/>
+                        {/* /search=:query */}
+                        <Route path="/:search"
+                               element={<Cards backdropHandler={this.handleHideModal}/>}/>
+                        <Route path="/collections/:status/*"
+                               element={<Collections backdropHandler={this.handleHideModal}/>}/>
+                    </Routes>
+                </div>
                 <TransitionGroup className="transitionModal">
                     {modal}
                 </TransitionGroup>
@@ -179,15 +196,13 @@ const mapDispatchToProps = dispatch => {
     return {
         // searchActions
         fetchMultiSearch: (query) => dispatch(actions.fetchMultiSearch(query)),
+        setSearchText: (text) => dispatch(actions.search(text)),
+        fetchFilteredMedia: (mediaType, filterType, page, selected) => dispatch(actions.fetchFilteredMedia(mediaType, filterType, page, selected)),
+        currentlyViewing: () => dispatch(actions.currentlyViewing()),
 
         // selectedActions
         hideModal: () => dispatch(actions.hideModal()),
         preloadSelected: (pathname) => dispatch(actions.preloadSelected(pathname)),
-
-        // fetchFilteredMediaAction
-        fetchFilteredMedia: (mediaType, filterType) => dispatch(actions.fetchFilteredMedia(mediaType, filterType)),
-        preloadFilteredMedia: (pathMediaType, pathFilterType, pageNum, selected, path) => dispatch(actions.preloadFilteredMedia(pathMediaType, pathFilterType, pageNum, selected, path)),
-        currentlyViewing: () => dispatch(actions.currentlyViewing()),
 
         // collectionActions
         getCollectionFromFirestore: () => dispatch(actions.getCollectionFromFirestore()),

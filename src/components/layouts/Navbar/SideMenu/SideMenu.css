@@ -25,7 +25,7 @@
 .sideMenu li.collectionLink a,
 .sideMenu li.signup a,
 .sideMenu li.signin a,
-.sideMenu li.logout a {
+.sideMenu li.logout .nav-button {
   color     : var(--color-textInner);
   transition: color 200ms ease-in-out;
 }
@@ -33,7 +33,8 @@
 .sideMenu li.collectionLink a:hover,
 .sideMenu li.signup a:hover,
 .sideMenu li.signin a:hover,
-.sideMenu li.logout a:hover,
+.sideMenu li.logout .nav-button:hover,
+.sideMenu li.logout .nav-button:focus-visible,
 .sideMenu li.collectionLink .activeNav {
   color: var(--color-activeLinksText);
 }

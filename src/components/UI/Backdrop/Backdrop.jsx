@@ -1,10 +1,11 @@
-import React, { Component } from 'react';
+import React, { Component, createRef } from 'react';
 import { CSSTransition } from 'react-transition-group';
 
 import './Backdrop.css';
 
 
 class Backdrop extends Component {
+  nodeRef = createRef();
 
   componentDidMount() {
     // Prevent background from scrolling when modal is open
@@ -20,8 +21,9 @@ class Backdrop extends Component {
         in={showInfo}
         appear={showInfo}
         key='backdrop'
+        nodeRef={this.nodeRef}
         timeout={0} >
-        <div className='backdropInfo' onClick={handler}></div>
+        <div ref={this.nodeRef} className='backdropInfo' onClick={handler}></div>
       </CSSTransition>
     )
   }

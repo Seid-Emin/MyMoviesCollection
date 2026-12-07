@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import { withRouter } from "react-router";
+import { withRouter } from '../../helpers/withRouter';
 import { NavLink } from 'react-router-dom';
 
 import './Modal.css';
@@ -141,7 +141,7 @@ class Modal extends Component {
 
     return (
       <React.Fragment>
-        <div className='modal-info'>
+        <div className='modal-info' ref={this.props.nodeRef}>
           {loading ? <Spinner/> : null}
           <div className="info-wrapper">
             {/* card image wrapper */}

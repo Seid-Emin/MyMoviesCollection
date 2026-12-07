@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import { NavLink } from 'react-router-dom';
 import { connect } from 'react-redux';
-import { withRouter } from "react-router";
+import { withRouter } from '../../../helpers/withRouter';
 
 import './SideMenu.css';
 
@@ -73,13 +73,13 @@ class SideMenu extends Component {
 
     return (
       <React.Fragment>
-        <aside className="sideMenu layout">
+        <aside className="sideMenu layout" ref={this.props.nodeRef}>
           <ul id="nav-mobile" >
             <div className="hamburger-container" onClick={() => this.sideMenuBackHandler()}>
               <p className={`hamburger ${hamburgerAnimateClass}`}></p>
             </div>
             <Links toggleSideMenu={this.sideMenuBackHandler} />
-            <li className='collectionLink' onClick={toggleSideMenu}><NavLink to={`/collections/${status}`} activeClassName='activeNav' onClick={() => this.handleViewing()}>Collections</NavLink></li>
+            <li className='collectionLink' onClick={toggleSideMenu}><NavLink to={`/collections/${status}`} className={({ isActive }) => isActive ? 'activeNav' : undefined} onClick={() => this.handleViewing()}>Collections</NavLink></li>
             <Categories toggleSideMenu={this.sideMenuBackHandler} />
           </ul>
         </aside >

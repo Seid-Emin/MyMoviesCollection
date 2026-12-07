@@ -1,7 +1,7 @@
-import React, { Component } from 'react';
+import React, { Component, createRef } from 'react';
 import { NavLink } from 'react-router-dom';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
+import { withRouter } from '../../helpers/withRouter';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 
 import './Navbar.css';
@@ -13,9 +13,11 @@ import * as actions from '../../../store/actions';
 import Search from '../../UI/Search/Search';
 import Links from './Links/Links';
 import SideMenu from './SideMenu/SideMenu';
+import { pagePath } from '../../helpers/paths';
 
 
 class Navbar extends Component {
+    sideMenuRef = createRef();
     state = {
         prevScrollpos: window.pageYOffset,
         visible: true,
@@ -54,7 +56,7 @@ class Navbar extends Component {
         // get pathName and change url state to prevent BackButton action
         let pathName = history.location.pathname;
         if (pathName.includes('/page=')) {
-            history.push(`/${mediaType}/${filterType}/${currentPage}/sideMenu=1`);
+            history.push(`${pagePath(mediaType, filterType, currentPage)}/sideMenu=1`);
         } else {
             history.push(`/collections/${status}/sideMenu=1`);
         }
@@ -76,7 +78,7 @@ class Navbar extends Component {
 
         const navHidden = !this.state.visible ? 'nav--hidden' : '';
 
-        const pathToDisplay = searching ? `/search=${searchText}` : `/${mediaType}/${filterType}/${currentPage}`;
+        const pathToDisplay = searching ? `/search=${searchText}` : pagePath(mediaType, filterType, currentPage);
 
         return (
             <React.Fragment>
@@ -90,7 +92,7 @@ class Navbar extends Component {
                         <div className="nav-right-links">
                             <Search/>
                             <ul id="nav-mobile">
-                                <li><NavLink to={`/collections/${status}`} activeClassName="activeNavLinks"
+                                <li><NavLink to={`/collections/${status}`} className={({ isActive }) => isActive ? 'activeNavLinks' : undefined}
                                              onClick={() => this.handleViewing()}>Collections</NavLink></li>
                                 <Links/>
                             </ul>
@@ -104,10 +106,11 @@ class Navbar extends Component {
                             appear={true}
                             key="sideMenu"
                             timeout={300}
+                            nodeRef={this.sideMenuRef}
                             classNames="sideMenuAnimate"
                             mountOnEnter
                             unmountOnExit>
-                            <SideMenu/>
+                            <SideMenu nodeRef={this.sideMenuRef}/>
                         </CSSTransition> : null}
                 </TransitionGroup>
             </React.Fragment>

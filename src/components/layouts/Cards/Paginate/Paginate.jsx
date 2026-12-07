@@ -1,11 +1,15 @@
 import React from 'react';
-import ReactPaginate from 'react-paginate';
+import ReactPaginateModule from 'react-paginate';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
+import { withRouter } from '../../../helpers/withRouter';
 
 import './Paginate.css';
 
+// react-paginate ships a UMD bundle; unwrap its default export under ESM interop
+const ReactPaginate = ReactPaginateModule.default ?? ReactPaginateModule;
+
 import * as actions from '../../../../store/actions';
+import { pagePath } from '../../../helpers/paths';
 
 
 const Paginate = ({
@@ -22,7 +26,7 @@ const Paginate = ({
             fetchFilteredMedia(mediaType, filterType, paginatePage, selectedPage);
 
             // Update the url according the page
-            history.push(`/${mediaType}/${filterType}/${paginatePage}`);
+            history.push(pagePath(mediaType, filterType, paginatePage));
         } else {
             fetchMultiSearch(searchText, paginatePage, selectedPage);
         }
@@ -57,7 +61,7 @@ const mapStateToProps = state => {
 
 const mapDispatchToProps = dispatch => {
     return {
-        // fetchFilteredMediaAction
+        // searchAction
         fetchFilteredMedia: (mediaType, filterType, paginatePage, selectedPage) => dispatch(actions.fetchFilteredMedia(mediaType, filterType, paginatePage, selectedPage)),
         fetchMultiSearch: (query, page, selectedPage) => dispatch(actions.fetchMultiSearch(query, page, selectedPage)),
     };

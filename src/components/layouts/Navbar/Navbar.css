@@ -191,3 +191,23 @@ nav .brand-logo.center {
     justify-content: unset;
   }
 }
+/* Button styled like the Materialize nav links (used for actions such as Log Out) */
+nav ul .nav-button,
+.sideMenu .nav-button {
+  display    : block;
+  height     : 100%;
+  padding    : 0 15px;
+  border     : none;
+  background : transparent;
+  color      : inherit;
+  font       : inherit;
+  font-size  : 1rem;
+  line-height: inherit;
+  cursor     : pointer;
+  transition : background-color .3s;
+}
+
+nav ul .nav-button:hover,
+nav ul .nav-button:focus-visible {
+  background-color: rgba(0, 0, 0, 0.1);
+}

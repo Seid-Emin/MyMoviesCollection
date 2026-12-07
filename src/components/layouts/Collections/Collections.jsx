@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import { NavLink, Link } from 'react-router-dom';
-import { withRouter } from "react-router";
+import { withRouter } from '../../helpers/withRouter';
 
 import './Collections.css';
 
@@ -81,8 +81,7 @@ class Collections extends Component {
                     <NavLink
                       key={index}
                       to={`/collections/${currentLink}`}
-                      className="collection-navlink"
-                      activeClassName='activeNavLinks-collection'
+                      className={({ isActive }) => isActive ? 'collection-navlink activeNavLinks-collection' : 'collection-navlink'}
                       name={currentLink}
                       onClick={(e) => this.filterByStatus(e, collections)}>{currentLink.replace(/_/g, ' ')}</NavLink>
                   </li>

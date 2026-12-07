@@ -1,13 +1,12 @@
 import React from 'react'
 import { connect } from 'react-redux';
-import { withRouter } from "react-router";
-import Carousel from '@brainhubeu/react-carousel';
+import { withRouter } from '../../../helpers/withRouter';
 
 import './SimilarMovies.css'
-import '@brainhubeu/react-carousel/lib/style.css';
 
 // Components
 import SimilarMovie from './SimilarMovie/SimilarMovie';
+import Carousel from '../../Carousel/Carousel';
 
 
 const SimilarMovies = ({ selectedMedia: { selectedMedia, selectedMediaType }, history }) => {
@@ -36,16 +35,9 @@ const SimilarMovies = ({ selectedMedia: { selectedMedia, selectedMediaType }, hi
           <p className="card-info">Similar {type}</p>
         </div>
         <Carousel
-          // slidesPerPage={2}
           slidesPerScroll={2}
-          animationSpeed={1500}
           autoPlay={3000}
-          stopAutoPlayOnHover
-          // offset={5}
           itemWidth={115}
-          clickToChange
-          left
-          infinite
           slides={similarMovie} />
       </div>
     </div>

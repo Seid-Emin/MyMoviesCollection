@@ -1,5 +1,5 @@
 import * as actionTypes from './actionTypes'
-import axios from 'axios'
+import { getJson } from '../../configs/http'
 
 import MovieDB from '../../configs/ApiMovies'
 
@@ -37,7 +37,7 @@ export const fetchFail = (error) => {
 export const fetchMultiSearch = (query, pageNumber = 1, selectedPage = 0) => {
   return dispatch => {
     dispatch(fetchStart());
-    axios.get(`${MovieDB.API_MultiSearch}/multi?api_key=${MovieDB.API_KEY}&language=en-US&query=${query}&page=${pageNumber}&include_adult=true`)
+    getJson(`${MovieDB.API_MultiSearch}/multi?api_key=${MovieDB.API_KEY}&language=en-US&query=${encodeURIComponent(query)}&page=${pageNumber}&include_adult=true`)
       .then(res => {
         dispatch(fetchSearchSuccess(res.data, selectedPage));
       })
@@ -73,10 +73,26 @@ export const fetchFilteredMediaFail = (error) => {
   };
 };
 
+// "newest" is not a TMDB list: build it from discover, newest release first.
+// A minimum vote count filters out the spam/placeholder entries TMDB gets every day.
+const NEWEST_MIN_VOTES = 10;
+const RELEASE_DATE_FIELD = { movie: 'primary_release_date', tv: 'first_air_date' };
+
+const filteredMediaUrl = (mediaType, filterType, page) => {
+    const common = `api_key=${MovieDB.API_KEY}&language=en-US&page=${page}`;
+    if (filterType === 'newest') {
+        const dateField = RELEASE_DATE_FIELD[mediaType];
+        const today = new Date().toISOString().slice(0, 10);
+        return `${MovieDB.API_V3}/discover/${mediaType}?${common}&sort_by=${dateField}.desc`
+            + `&${dateField}.lte=${today}&vote_count.gte=${NEWEST_MIN_VOTES}&include_adult=false`;
+    }
+    return `${MovieDB.API_V3}/${mediaType}/${filterType}?${common}`;
+};
+
 export const fetchFilteredMedia = (mediaType, filterType, page = 1, selected = 0) => {
   return dispatch => {
     dispatch(fetchFilteredMediaStart());
-    axios.get(`${MovieDB.API_V3}/${mediaType}/${filterType}?api_key=${MovieDB.API_KEY}&language=en-US&page=${page}`)
+    getJson(filteredMediaUrl(mediaType, filterType, page))
       .then(res => {
         dispatch(fetchFilteredMediaSuccess(res.data, mediaType, filterType, page, selected));
       })
@@ -92,19 +108,6 @@ export const currentlyViewing = () => {
     type: actionTypes.CURRENTLY_VIEWING,
   };
 };
-
-export const preloadFilteredMedia = (pathMediaType, pathFilterType, pageNum, selected = 0, path) => {
-  return dispatch => {
-    dispatch(fetchFilteredMediaStart());
-    axios.get(`${MovieDB.API_V3}${path}?api_key=${MovieDB.API_KEY}&language=en-US&${pageNum}`)
-      .then(res => {
-        dispatch(fetchFilteredMediaSuccess(res.data, pathMediaType, pathFilterType, pageNum, selected));
-      })
-      .catch(error => {
-        dispatch(fetchFilteredMediaFail(error));
-      });
-  }
-}
 
 export const clearSearchingState = () => {
   return {

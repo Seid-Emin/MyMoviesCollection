@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom';
 import { connect } from 'react-redux';
 
 import * as actions from '../../../../store/actions';
+import { pagePath } from '../../../helpers/paths';
 
 // Combined links
 const Links = ({ uid, initials, toggleSideMenu, signOut, search }) => {
@@ -25,10 +26,10 @@ const SignedOutLinks = ({ toggleSideMenu }) => {
     return (
         <React.Fragment>
             <li className="signup" onClick={toggleSideMenu}><NavLink to="/signup"
-                                                                     activeClassName="activeNavLinks">Signup</NavLink>
+                                                                     className={({ isActive }) => isActive ? 'activeNavLinks' : undefined}>Signup</NavLink>
             </li>
             <li className="signin" onClick={toggleSideMenu}><NavLink to="/signin"
-                                                                     activeClassName="activeNavLinks">Signin</NavLink>
+                                                                     className={({ isActive }) => isActive ? 'activeNavLinks' : undefined}>Signin</NavLink>
             </li>
         </React.Fragment>
     );
@@ -41,23 +42,27 @@ const SignedInLinks = ({
                            search: { searchText, mediaType, filterType, currentPage, searching },
                        }) => {
 
+    // Wait for Firebase to finish signing out, then do a full load of the home list
+    // (Movie > Now Playing) to reset app state. Navigating earlier can cancel the sign out.
     const signOutCleanState = () => {
-        signOut();
-        window.location.reload();
+        signOut().finally(() => window.location.assign(pagePath('movie', 'now_playing', 1)));
     };
 
-    let pathToDisplay = searching ? `/search=${searchText}` : `/${mediaType}/${filterType}/page=${currentPage}`;
+    let pathToDisplay = searching ? `/search=${searchText}` : pagePath(mediaType, filterType, currentPage);
 
     return (
         <React.Fragment>
-            <li className={'logout'}
-                onClick={() => {
-                    toggleSideMenu();
-                    signOutCleanState();
-                }}>
-                <NavLink to={pathToDisplay}>
+            <li className={'logout'}>
+                <button
+                    type="button"
+                    className="nav-button"
+                    onClick={() => {
+                        // toggleSideMenu is only passed from the mobile side menu
+                        toggleSideMenu?.();
+                        signOutCleanState();
+                    }}>
                     Log Out
-                </NavLink>
+                </button>
             </li>
             <li className={'initials'} onClick={toggleSideMenu}>
                 <NavLink to={pathToDisplay}

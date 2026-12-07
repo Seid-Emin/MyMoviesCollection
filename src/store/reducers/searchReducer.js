@@ -1,6 +1,9 @@
 import * as actionTypes from '../actions/actionTypes';
 
 
+// TMDB only serves the first 500 pages of any list, even when total_pages is higher
+const TMDB_MAX_PAGES = 500;
+
 const initialState = {
   searchText: '',
   searchResult: [],
@@ -38,7 +41,7 @@ export const fetchSearchSuccess = (state, action) => {
     ...state,
     searchResult: action.searchResult,
     searching: true,
-    pagesTotal: action.pagesTotal,
+    pagesTotal: Math.min(action.pagesTotal, TMDB_MAX_PAGES),
     currentPage: action.page,
     selected: action.selected,
     totalResults: action.totalResults,
@@ -73,14 +76,14 @@ export const fetchFilteredMediaSuccess = (state, action) => {
 
   return {
     ...state,
-    searchResult: action.searchFilteredResult.results,
+    searchResult: action.searchFilteredResult.results || [],
     currentPage: action.page,
     selected: action.selected,
     loading: false,
     searching: false,
     mediaType: action.mediaType,
     filterType: action.filterType,
-    pagesTotal: action.searchFilteredResult.total_pages,
+    pagesTotal: Math.min(action.searchFilteredResult.total_pages, TMDB_MAX_PAGES),
     displayTitle: (action.filterType + ' ' + action.mediaType).replace('_', ' ').replace('_', ' '),
     error: ''
   };

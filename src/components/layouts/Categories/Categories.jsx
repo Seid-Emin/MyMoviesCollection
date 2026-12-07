@@ -9,14 +9,14 @@ import * as actions from '../../../store/actions';
 
 const categoriesConfig = {
     movie: {
-        latest: 'latest',
+        newest: 'newest',
         now_playing: 'now_playing',
         popular: 'popular',
         top_rated: 'top_rated',
         upcoming: 'upcoming',
     },
     tv: {
-        latest: 'latest',
+        newest: 'newest',
         airing_today: 'airing_today',
         popular: 'popular',
         top_rated: 'top_rated',
@@ -63,7 +63,7 @@ const Categories = ({
                                             <li key={index} onClick={toggleSideMenu}>
                                                 <NavLink
                                                     to={`/${categorie}/${currentOption}/page=1`}
-                                                    activeClassName="activeNav"
+                                                    className={({ isActive }) => isActive ? 'activeNav' : undefined}
                                                     onClick={() => fetchCategorie(categorie, currentOption)}>{currentOption.replace(/_/g, ' ')}
                                                 </NavLink>
                                             </li>

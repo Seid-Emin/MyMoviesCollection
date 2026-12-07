@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="5931cc51-d582-41e0-b2b9-87d70c46bcf8" name="Changes" comment="- moved project from Create React App to Vite&#10;- updated all dependencies to latest (React 19, React Router 7, Redux 5, Firebase 12)&#10;- replaced axios with native fetch (latest axios release flagged as malware)&#10;- replaced similar-titles carousel with a React 19 compatible one&#10;- removed unused dependencies and duplicate &quot;(1)&quot; files&#10;- fixed Firebase app ID env variable name&#10;- updated deploy workflow to Node 26&#10;- fixed sign up rejecting valid passwords and non-Latin names&#10;- friendly auth error messages and inline form validation&#10;- added password reset&#10;- fixed log out, it now goes to Movie &gt; Now Playing&#10;- fixed movie list showing only &quot;S&quot; for some page URLs&#10;- fixed page links (&quot;page=page=1&quot;) and direct page links opening page 1&#10;- replaced empty &quot;Latest&quot; categories with &quot;Newest&quot; for Movie and TV&#10;- limited pagination to the 500 pages TMDB serves&#10;- added empty, no-results and connection-error states to the movie list&#10;- version 0.1.1.">
+      <change afterPath="$PROJECT_DIR$/.idea/codeStyles/Project.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/CHANGELOG.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/UI/Carousel/Carousel.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/UI/Carousel/Carousel.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/auth/authErrors.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/auth/validation.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/helpers/withRouter.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/configs/http.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/vite.config.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.github/workflows/prod_deply_firebase.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/prod_deply_firebase.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/App.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/App.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/UI/Backdrop/Backdrop.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/UI/Backdrop/Backdrop.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/UI/Input/Input.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/UI/Input/Input.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/UI/Modal/Modal (1).js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/UI/Modal/Modal.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/UI/Modal/Modal.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/UI/Modal/SimilarMovies/SimilarMovie/SimilarMovie.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/UI/Modal/SimilarMovies/SimilarMovie/SimilarMovie.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/UI/Modal/SimilarMovies/SimilarMovies.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/UI/Modal/SimilarMovies/SimilarMovies.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/UI/Modal/SimilarMovies/SimilarMovies.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/UI/Modal/SimilarMovies/SimilarMovies.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/UI/Modal/Video/Video.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/UI/Modal/Video/Video.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/UI/Search/Search.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/UI/Search/Search.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/UI/Select/Select.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/UI/Select/Select.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/UI/Select/SelectCollectionNav/SelectCollectionNav.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/UI/Select/SelectCollectionNav/SelectCollectionNav.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/UI/Select/SelectMediaType/SelectMediaType.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/UI/Select/SelectMediaType/SelectMediaType.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/UI/Spinner/Spinner.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/UI/Spinner/Spinner.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/auth/SignIn.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/auth/SignIn.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/auth/SingUp.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/auth/SingUp.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/auth/authStyles.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/auth/authStyles.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layouts/Cards/Cards.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layouts/Cards/Cards.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layouts/Cards/Cards.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layouts/Cards/Cards.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layouts/Cards/Paginate/Paginate (1).js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layouts/Cards/Paginate/Paginate.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layouts/Cards/Paginate/Paginate.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layouts/Categories/Categories.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layouts/Categories/Categories.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layouts/Collections/Collections.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layouts/Collections/Collections.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layouts/Content/Content (1).js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layouts/Content/Content.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layouts/Content/Content.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layouts/Footer/Footer.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layouts/Footer/Footer.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layouts/Navbar/Links/Links.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layouts/Navbar/Links/Links.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layouts/Navbar/Navbar (1).js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layouts/Navbar/Navbar.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layouts/Navbar/Navbar.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layouts/Navbar/Navbar.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layouts/Navbar/Navbar.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layouts/Navbar/SideMenu/SideMenu.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layouts/Navbar/SideMenu/SideMenu.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layouts/Navbar/SideMenu/SideMenu.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layouts/Navbar/SideMenu/SideMenu.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layouts/View/GridCard/GridCards.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layouts/View/GridCard/GridCards.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layouts/View/GridCard/GridItem/GridItem.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layouts/View/GridCard/GridItem/GridItem.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layouts/View/ListCard/ListCards.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layouts/View/ListCard/ListCards.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layouts/View/ListCard/ListItem/ListItem.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layouts/View/ListCard/ListItem/ListItem.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/configs/ApiMovies.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/configs/ApiMovies.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/configs/fbConfigs.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/configs/fbConfigs.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/env.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/env.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/serviceWorker.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/serviceWorker.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/setupTests.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/store/actions/authActions.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/store/actions/authActions.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/store/actions/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/store/actions/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/store/actions/searchAction.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/store/actions/searchAction.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/store/actions/selectedAction.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/store/actions/selectedAction.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/store/reducers/searchReducer.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/store/reducers/searchReducer.js" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JavaScript File" />
+      </list>
+    </option>
+  </component>
+  <component name="FormatOnSaveOptions">
+    <option name="myRunOnSave" value="true" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="b17773a3daabc97a32f9c0db849c2f9429d13f5a" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RESET_MODE" value="HARD" />
+  </component>
+  <component name="GithubDefaultAccount">
+    <option name="defaultAccountId" value="24d799c9-3b8b-47c5-a19c-b9c2e6c80fec" />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0000000000000084" />
+      <entry key="S30" value="1.0000751417634304" />
+      <entry key="S60" value="1.0242348674193544" />
+      <entry key="M2" value="1.4398128262748786" />
+      <entry key="M5" value="3.920194561564943" />
+      <entry key="M10" value="8.91751810610311" />
+      <entry key="M15" value="13.420239135499026" />
+      <entry key="M30" value="21.81241864190954" />
+      <entry key="H1" value="28.5637660026753" />
+      <entry key="H2" value="32.884582937624856" />
+      <entry key="H4" value="35.333989051165176" />
+      <entry key="D1" value="37.53979330309316" />
+      <entry key="W1" value="37.933856190593815" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9265880618903709" />
+      <entry key="MS500" value="0.9848664428955506" />
+      <entry key="S2" value="0.9961949481330542" />
+      <entry key="S5" value="0.9984762383082793" />
+      <entry key="S10" value="0.999237828701604" />
+      <entry key="S30" value="0.9998210020093858" />
+      <entry key="S60" value="1.0241049113774212" />
+      <entry key="M2" value="1.4397231012354466" />
+      <entry key="M5" value="3.9200572719806446" />
+      <entry key="M10" value="8.917184870945443" />
+      <entry key="M15" value="13.419800595586262" />
+      <entry key="M30" value="21.811967823523815" />
+      <entry key="H1" value="28.563439546053708" />
+      <entry key="H2" value="32.884386144294105" />
+      <entry key="H4" value="35.3338809686752" />
+      <entry key="D1" value="37.539773819847994" />
+      <entry key="W1" value="37.933853369559024" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1
+}</component>
+  <component name="ProjectId" id="2wBjQJETU6Ur1yQ6Zy0GQNLg4Bb" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "master",
+    "javascript.preferred.runtime.type.id": "node",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "preferences.sourceCode.JavaScript",
+    "ts.external.directory.path": "C:\\Program Files\\JetBrains\\WebStorm 2022.2.1\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external"
+  }
+}]]></component>
+  <component name="ReactDesignerToolWindowState">
+    <option name="myId2Visible">
+      <map>
+        <entry key="com.intellij.reactbuddy.reactComponents" value="false" />
+        <entry key="com.intellij.reactbuddy.reactInspector" value="false" />
+      </map>
+    </option>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-WS-263.7307.348" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="5931cc51-d582-41e0-b2b9-87d70c46bcf8" name="Changes" comment="" />
+      <created>1745521844506</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1745521844506</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="origin/master" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="fixed search bar styling.&#10;initial route loading." />
+    <MESSAGE value="fix movie modal scroll.&#10;update github action .env" />
+    <MESSAGE value="add FIREBASE_SERVICE_ACCOUNT for github action (prod)" />
+    <MESSAGE value="prod_deply_firebase.yml from master" />
+    <MESSAGE value="update Deploy to Firebase" />
+    <MESSAGE value="update Deploy to Firebase #1" />
+    <MESSAGE value="update Deploy to Firebase #1 (typo)" />
+    <MESSAGE value="movie modal fix for mobile" />
+    <MESSAGE value="close movie modal on escape pressed" />
+    <MESSAGE value="movie modal height fixes" />
+    <MESSAGE value="small undefined on load issues fix&#10;(popularity, release_date, first_air_date)" />
+    <MESSAGE value="small style changes (border-radius)" />
+    <MESSAGE value="Spinner.js&#10;build issue: Unexpected empty object pattern  no-empty-pattern" />
+    <MESSAGE value="small fixes" />
+    <option name="LAST_COMMIT_MESSAGE" value="small fixes" />
+  </component>
+</project>

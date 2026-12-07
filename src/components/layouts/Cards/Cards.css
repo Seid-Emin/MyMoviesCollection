@@ -37,3 +37,41 @@
     grid-gap: 10px;
   }
 }
+/* Empty / error states */
+.cards-status {
+  display        : flex;
+  flex-direction : column;
+  align-items    : center;
+  justify-content: center;
+  gap            : 0.25rem;
+  padding        : 3rem 1rem;
+  text-align     : center;
+  color          : var(--color-textInner);
+}
+
+.cards-status p {
+  margin: 0;
+}
+
+.cards-status i {
+  font-size    : 48px;
+  opacity      : 0.6;
+  margin-bottom: 0.5rem;
+}
+
+.cards-status .cards-status-title {
+  color    : var(--color-textTitle);
+  font-size: 1.15rem;
+}
+
+.cards-status .cards-status-retry {
+  margin-top      : 1rem;
+  border-radius   : var(--border-radius-5, 5px);
+  background-color: var(--color-scrollThumb);
+  text-transform  : none;
+}
+
+.cards-status .cards-status-retry:hover,
+.cards-status .cards-status-retry:focus-visible {
+  background-color: var(--color-activeLinks);
+}

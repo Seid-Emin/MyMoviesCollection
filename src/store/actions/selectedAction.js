@@ -1,5 +1,5 @@
 import * as actionTypes from './actionTypes'
-import axios from 'axios'
+import { getJson } from '../../configs/http'
 
 import MovieDB from '../../configs/ApiMovies'
 
@@ -33,7 +33,7 @@ export const fetchFail = (error) => {
 export const fetchSelected = (id, mediaType) => {
   return dispatch => {
     dispatch(fetchStart());
-    axios.get(`${MovieDB.API_V3}/${mediaType}/${id}?api_key=${MovieDB.API_KEY}&append_to_response=videos,credits,images,similar`)
+    getJson(`${MovieDB.API_V3}/${mediaType}/${id}?api_key=${MovieDB.API_KEY}&append_to_response=videos,credits,images,similar`)
       .then(res => {
         dispatch(fetchSelectedSuccess(res.data));
       })
@@ -58,7 +58,7 @@ export const removeSelectedId = () => {
 export const preloadSelected = (pathname) => {
   return dispatch => {
     dispatch(fetchStart());
-    axios.get(`${MovieDB.API_V3}${pathname}?api_key=${MovieDB.API_KEY}&append_to_response=videos,credits,images,similar`)
+    getJson(`${MovieDB.API_V3}${pathname}?api_key=${MovieDB.API_KEY}&append_to_response=videos,credits,images,similar`)
       .then(res => {
         dispatch(fetchSelectedSuccess(res.data));
       })

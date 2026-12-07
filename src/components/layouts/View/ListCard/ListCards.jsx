@@ -1,5 +1,5 @@
 import React from 'react';
-import { Redirect } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 
 import './ListCards.css';
 
@@ -17,7 +17,7 @@ const ListCards = ({ collections, status, filteredCollections, fetchSelected, se
   // means route is pasted directly to /collection/*
   // the load initial state/page
   if (!filteredCollections) {
-    return <Redirect to={'/'} />;
+    return <Navigate to={'/'} replace />;
   }
 
   // List of collection items

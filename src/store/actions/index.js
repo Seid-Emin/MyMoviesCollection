@@ -2,7 +2,8 @@ export {
   signIn,
   signOut,
   signUp,
-  clearError
+  clearError,
+  sendPasswordReset
 } from './authActions';
 
 
@@ -22,8 +23,7 @@ export {
   fetchFilteredMedia,
   fetchFilteredMediaSuccess,
   fetchFilteredMediaFail,
-  currentlyViewing,
-  preloadFilteredMedia
+  currentlyViewing
 } from './searchAction';
 
 export {

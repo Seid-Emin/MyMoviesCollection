@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import { NavLink } from 'react-router-dom';
-import { withRouter } from 'react-router';
+import { withRouter } from '../../../../helpers/withRouter';
 
 import './SimilarMovie.css';
 import noCoverImg from '../../../../../assets/images/no-cover.png';
@@ -10,6 +10,7 @@ import noCoverImg from '../../../../../assets/images/no-cover.png';
 // Object  configs
 import * as actions from '../../../../../store/actions';
 import TheMovieDB from '../../../../../configs/ApiMovies';
+import { pagePath } from '../../../../helpers/paths';
 
 
 class SimilarMovie extends Component {
@@ -31,7 +32,7 @@ class SimilarMovie extends Component {
 
         let posterPath = poster_path ? TheMovieDB.API_Img + poster_path : noCoverImg;
 
-        let linkPath = history.location.pathname.includes('collections') ? `/collections/${status}/${mediaType}/id=${id}` : `/${mediaType}/${filterType}/${currentPage}/id=${id}`;
+        let linkPath = history.location.pathname.includes('collections') ? `/collections/${status}/${mediaType}/id=${id}` : `${pagePath(mediaType, filterType, currentPage)}/id=${id}`;
         return (
             <div className="card-action" onClick={this.getSelectedVideo}>
                 <NavLink to={linkPath}>

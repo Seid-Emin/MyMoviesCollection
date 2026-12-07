@@ -1,0 +1,22 @@
+.mmc-carousel {
+  display: flex;
+  gap: 0;
+  height: 200px;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  list-style: none;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.mmc-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.mmc-carousel-item {
+  flex: 0 0 auto;
+  height: inherit;
+  scroll-snap-align: start;
+}

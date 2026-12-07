@@ -11,6 +11,7 @@ import { cardStatusConfig } from './cardStatusConfig';
 import TheMovieDB from '../../../../../configs/ApiMovies';
 import * as actions from '../../../../../store/actions';
 import { filterByType } from '../../../../helpers/filter';
+import { pagePath } from '../../../../helpers/paths';
 
 
 const GridItem = ({
@@ -46,7 +47,7 @@ const GridItem = ({
     }
 
     // Link path
-    let linkPath = collectionMedia ? `/collections/${status}/id=${id}` : `/${mediaType}/${filterType}/${currentPage}/id=${id}`;
+    let linkPath = collectionMedia ? `/collections/${status}/id=${id}` : `${pagePath(mediaType, filterType, currentPage)}/id=${id}`;
 
     // Card image check
     let currentCardImage = poster_path ? `url(${TheMovieDB.API_Img}${poster_path})` : `url(${noCoverImg})`;
