@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+- Updated Firebase to 13 and Vite to the latest patch.
+- Fixed all npm audit vulnerabilities (0 left), including in Firebase's and the Firebase CLI's dependencies.
+
 ## 0.1.2
 
 - Fixed the GitHub deploy: it now signs in with a Firebase service account instead of the expired token.
